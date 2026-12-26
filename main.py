@@ -15,6 +15,9 @@ incompatibility-packing lower bounds with memoised failures.
 import os
 import sys
 
+INPUT_SUFFIX = ".in"
+OUTPUT_SUFFIX = ".out"
+
 
 def drop_dominated(masks):
     """Drop empty/duplicate subsets and any subset contained in another."""
@@ -314,7 +317,7 @@ def solve(data):
 
 def main():
     try:
-        names = sorted(name for name in os.listdir("/input") if name.endswith(".in"))
+        names = sorted(name for name in os.listdir("/input") if name.endswith(INPUT_SUFFIX))
     except OSError:
         names = []
 
@@ -322,7 +325,7 @@ def main():
         with open(os.path.join("/input", names[0]), "rb") as handle:
             result = solve(handle.read())
         os.makedirs("/output", exist_ok=True)
-        output = os.path.join("/output", names[0][:-3] + ".out")
+        output = os.path.join("/output", names[0][:-3] + OUTPUT_SUFFIX)
         with open(output, "w", encoding="ascii") as handle:
             handle.write(result)
     else:
