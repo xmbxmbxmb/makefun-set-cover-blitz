@@ -314,7 +314,7 @@ def solve(data):
 
 def main():
     try:
-        names = [name for name in os.listdir("/input") if name.endswith(".in")]
+        names = sorted(name for name in os.listdir("/input") if name.endswith(".in"))
     except OSError:
         names = []
 
