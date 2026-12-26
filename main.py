@@ -1,3 +1,4 @@
+# Entry for a make.fun contest.
 """Exact minimum set cover solver (make.fun entry).
 
 Reads the sole /input/<id>.in file and writes answers to /output/<id>.out;
